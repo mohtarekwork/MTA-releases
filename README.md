@@ -40,7 +40,7 @@ Every tool that changes the model shows a preview first, makes its changes as on
 
 - Windows 10 or 11, 64-bit
 - Autodesk Revit 2024, 2025, 2026 or 2027
-- An MTA licence: you sign in with the email your licence is registered to (see [Contact](#contact)).
+- Your email: new users get a **free 3-month trial** (on 1 PC) the first time they sign in. After the trial, contact me for a licence (see [Contact](#contact)).
 
 ## Install
 
