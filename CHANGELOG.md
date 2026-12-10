@@ -4,6 +4,12 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.0.1 (10 December 2026)
+
+- **Free 3-month trial:** new users sign in with their email and get 3 months free on 1 PC. The sign-in window says so, MTA welcomes them with the trial end date, and the License window shows a **Free trial** badge with the days left.
+- When a free trial ends, MTA says so clearly and shows who to contact to keep using it.
+
+
 ## 1.0.0 (10 December 2026)
 
 First public version, for Revit 2024, 2025, 2026 and 2027.
