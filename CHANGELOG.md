@@ -4,6 +4,17 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.1.1 (12 December 2026)
+
+- New **Model** menu in the MTA panel (beta, not fully tested yet): **Model Health** (a read-only report card of the model with limits you can change), **Model Warnings** (duplicate Mark fixes, Revit warnings, electrical checks, duplicates and tiny pieces) and **Model Cleaner** (unused styles and types, views and sheets, CAD and links, families and groups, rooms and spaces, electrical clean-up, and Wipe for handover on a separate copy). Every fix has a preview and is one undo step.
+- **Cable-tray hangers:** Place, Update and Delete hangers, with layouts side by side, clash avoidance and rod sizes.
+- **Profiles:** one shared Profile menu in every tool window to save, import and reset your choices.
+- Export Sheets: DWF and DWFX export fixed; DGN removed from the report.
+- Smart Filter profiles, Excel Link rules and many per-run options moved from Settings into the tool windows.
+- Safer in Revit: protection against crashes from fast clicks and unusual input.
+- Free 3-month trial on one device; after sign-in a licence works on up to 3 devices.
+
+
 ## 1.0.1 (10 December 2026)
 
 - **Free 3-month trial:** new users sign in with their email and get 3 months free on 1 PC. The sign-in window says so, MTA welcomes them with the trial end date, and the License window shows a **Free trial** badge with the days left.
