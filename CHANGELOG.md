@@ -4,6 +4,18 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.1.2 (13 December 2026)
+
+- **Hangers:** in a workshared model the workset for new hangers is now picked from a list (Place and Update hangers), not typed. The hanger spacing options are clearer, each with its own numbered picture.
+- **Excel Link:** a new Filter step after the categories, with the same rules and sets as Smart Filter, so you can limit the elements before choosing parameters. The export footer keeps its normal button size.
+- **Export Sheets:** fixed the error "revision numbering is per sheet".
+- **Get Elements:** no longer stops with an error when a sheet is open; it asks you to open a view instead.
+- **View Manager:** the actions are now separate cards, all visible.
+- **Model tools (beta):** new icons for the Model menu and its buttons, a friendlier Model Health summary, and tables that fit small windows.
+- New icon for the Fixtures menu.
+- Many layouts checked at small and large window sizes: long texts wrap and tables no longer hide columns.
+
+
 ## 1.1.1 (12 December 2026)
 
 - New **Model** menu in the MTA panel (beta, not fully tested yet): **Model Health** (a read-only report card of the model with limits you can change), **Model Warnings** (duplicate Mark fixes, Revit warnings, electrical checks, duplicates and tiny pieces) and **Model Cleaner** (unused styles and types, views and sheets, CAD and links, families and groups, rooms and spaces, electrical clean-up, and Wipe for handover on a separate copy). Every fix has a preview and is one undo step.
