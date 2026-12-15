@@ -4,6 +4,18 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.2.0 (15 December 2026)
+
+- **New: Circuit Rooms** (Circuits menu): writes the room name and number of each circuit's fixtures onto the circuit. You choose what happens when a circuit's fixtures are in different rooms. Preview, one undo step and an Excel report.
+- **Model Health now gives a grade**: a percentage with a letter (A to D), a bar for each group, a "Fix these first" list and the grade of the last run. New checks: serious warnings, purgeable items, CAD drawings inside families, images, elements far from the origin, views without a template, unused view templates and filters. Checks that do not apply to a model show "Not measured".
+- **Profiles**: windows no longer keep choices on their own. A window opens with the profile you last saved or loaded. The Profile menu has "Update profile", and MTA asks before closing a window with unsaved changes. Room Fill, Fillet all and Cut wire all now have profiles.
+- **Windows that stay open next to Revit**: Get Elements, Model Warnings, Model Health, Smart Filter, View Manager, Align Views, Place hangers and Update hangers.
+- **Update notice**: the About button turns into "Update" with an amber dot when a new version is out.
+- **Easier layouts**: Place hangers, Update hangers and Align Views read from top to bottom in the order you work. Name builders have move-to-top and move-to-bottom buttons and one separator for all blocks. Windows that lock Revit have no minimise button.
+- **Faster and safer**: "Select and zoom" in Model Warnings and the views and sheets clean-up no longer get stuck on big models. Closing the highlight bar clears the highlight. Friendlier messages when no model is open, the model is read-only, the view cannot be used for picking, or another user has an element or workset. Typed numbers are kept in safe ranges.
+- Cut Wire buttons renamed "Cut two lines" and "Cut between two points". Export Sheets search looks only at sheet name, number and sheet set.
+
+
 ## 1.1.2 (13 December 2026)
 
 - **Hangers:** in a workshared model the workset for new hangers is now picked from a list (Place and Update hangers), not typed. The hanger spacing options are clearer, each with its own numbered picture.

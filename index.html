@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTA for Revit - Download</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root { --teal: #00897B; --teal-dark: #00695C; --amber: #FFB300; --text: #1f2933; --muted: #5f6b76; --bg: #f5f5f5; --card: #ffffff; --line: #e2e6ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #e8ecef; --muted: #a9b3bc; --bg: #2b2f36; --card: #343942; --line: #454b55; --teal: #4DB6AC; --teal-dark: #00897B; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 40px; }
+  .hero { text-align: center; }
+  .hero img { width: 96px; height: 96px; }
+  h1 { font-size: 34px; margin: 12px 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .download { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; font-size: 19px; font-weight: 600;
+              padding: 14px 38px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .download:hover { background: var(--teal-dark); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin-top: 26px; }
+  .card h2 { font-size: 19px; margin: 0 0 10px; }
+  .card h2 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: middle; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 34px; }
+  footer a { color: var(--teal); }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="assets/logo.png" alt="MTA logo">
+    <h1>MTA for Revit</h1>
+    <p class="sub">Electrical tools for Autodesk Revit 2024, 2025, 2026 and 2027</p>
+    <a id="download" class="download" href="https://github.com/mohtarekwork/MTA-releases/releases/download/v1.2.0/MTA-Setup-1.2.0.exe">Download MTA <span id="ver">1.2.0</span></a>
+    <div class="meta" id="meta">Windows setup file &middot; no administrator rights needed</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="dot"></span>How to install</h2>
+    <ol>
+      <li>Close Revit.</li>
+      <li>Run the file you downloaded. If Windows shows "Windows protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+      <li>Open Revit and a model: the <strong>MTA</strong> tab is on the ribbon.</li>
+      <li>Sign in with your email the first time. New emails get a free trial.</li>
+    </ol>
+    <p class="meta">Updating? Just run the new file: your settings, profiles and sign-in are kept.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="dot"></span>What is new in <span id="ver2">1.2.0</span></h2>
+    <ul id="notes"><li>Loading the latest notes...</li></ul>
+    <details id="older" hidden>
+      <summary>Earlier versions</summary>
+      <div id="olderList"></div>
+    </details>
+  </section>
+
+  <footer>
+    Questions or problems? <a href="mailto:moh.tarek.work@gmail.com">moh.tarek.work@gmail.com</a>
+  </footer>
+</main>
+<script>
+  // The newest release is read from GitHub so this page is always up to date; the values above are the fallback.
+  const repo = "mohtarekwork/MTA-releases";
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`(.+?)`/g, "<code>$1</code>");
+  function bullets(body) {
+    const lines = (body || "").split(/\r?\n/).filter(l => /^\s*[-*]\s+/.test(l)).map(l => l.replace(/^\s*[-*]\s+/, ""));
+    return lines.length ? lines.map(l => "<li>" + inline(l) + "</li>").join("") : "<li>Improvements and fixes.</li>";
+  }
+  fetch("https://api.github.com/repos/" + repo + "/releases?per_page=12")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(list => {
+      list = list.filter(r => !r.draft && !r.prerelease);
+      if (!list.length) return;
+      const latest = list[0];
+      const version = latest.tag_name.replace(/^v/i, "");
+      const asset = (latest.assets || []).find(a => /\.exe$/i.test(a.name));
+      if (asset) {
+        document.getElementById("download").href = asset.browser_download_url;
+        document.getElementById("meta").innerHTML = "Windows setup file &middot; " + (asset.size / 1048576).toFixed(1) + " MB &middot; no administrator rights needed";
+      }
+      document.getElementById("ver").textContent = version;
+      document.getElementById("ver2").textContent = version;
+      document.getElementById("notes").innerHTML = bullets(latest.body);
+      const older = list.slice(1);
+      if (older.length) {
+        document.getElementById("olderList").innerHTML = older.map(r =>
+          "<p><strong>" + esc(r.tag_name.replace(/^v/i, "")) + "</strong> &middot; " + new Date(r.published_at).toLocaleDateString() + "</p><ul>" + bullets(r.body) + "</ul>").join("");
+        document.getElementById("older").hidden = false;
+      }
+    })
+    .catch(() => { document.getElementById("notes").innerHTML = "<li>Improvements and fixes. Download the setup file above.</li>"; });
+</script>
+</body>
+</html>
