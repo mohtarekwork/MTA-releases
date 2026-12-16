@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTA for Revit - User guide</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root { --teal:#00897B; --teal-dark:#00695C; --amber:#FFB300; --text:#1f2933; --muted:#5f6b76; --bg:#f5f5f5; --card:#fff; --line:#e2e6ea; }
+  :root[data-theme="dark"] { --text:#e8ecef; --muted:#a9b3bc; --bg:#2b2f36; --card:#343942; --line:#454b55; --teal:#4DB6AC; --teal-dark:#00897B; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  header { position:sticky; top:0; z-index:10; background:var(--card); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; padding:10px 18px; }
+  header img { width:30px; height:30px; }
+  header .title { font-weight:700; font-size:17px; }
+  header a.dl { margin-left:auto; background:var(--teal); color:#fff; text-decoration:none; padding:7px 16px; border-radius:8px; font-weight:600; font-size:14px; }
+  header button { background:none; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:14px; }
+  .layout { display:flex; max-width:1280px; margin:0 auto; }
+  nav { width:270px; flex:none; position:sticky; top:55px; align-self:flex-start; max-height:calc(100vh - 55px); overflow:auto; padding:16px 12px 30px 18px; }
+  nav input { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); font-size:14px; margin-bottom:10px; }
+  nav h4 { margin:14px 0 4px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  nav a { display:block; padding:4px 8px; color:var(--text); text-decoration:none; border-radius:6px; font-size:14px; }
+  nav a:hover, nav a.on { background:var(--card); color:var(--teal); }
+  main { flex:1; min-width:0; padding:24px 22px 60px; }
+  section.group > h2 { font-size:26px; margin:38px 0 6px; border-bottom:3px solid var(--amber); display:inline-block; padding-bottom:2px; }
+  .tool { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:18px 0; }
+  .tool h3 { margin:0 0 4px; font-size:20px; color:var(--teal); }
+  .tool .where { color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .tool h5 { margin:14px 0 4px; font-size:14px; }
+  .tool ol, .tool ul { margin:0; padding-left:22px; } .tool li { margin:3px 0; }
+  figure { margin:14px 0 4px; } figure img { max-width:100%; border:1px solid var(--line); border-radius:8px; cursor:zoom-in; background:#fff; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:4px; }
+  .tip { border-left:4px solid var(--amber); background:rgba(255,179,0,.12); padding:8px 12px; border-radius:6px; margin:10px 0; font-size:14px; }
+  .intro { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin-bottom:10px; }
+  details { margin:8px 0; border-top:1px solid var(--line); padding-top:8px; } summary { cursor:pointer; font-weight:600; }
+  .hidden { display:none !important; }
+  #empty { display:none; color:var(--muted); padding:20px 0; }
+  #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; z-index:50; cursor:zoom-out; }
+  #lightbox img { max-width:96vw; max-height:94vh; border-radius:6px; background:#fff; }
+  footer { text-align:center; color:var(--muted); font-size:14px; padding:20px; } footer a { color:var(--teal); }
+  @media (max-width:860px) { nav { display:none; } }
+  @media print { header, nav, #lightbox { display:none; } .tool { break-inside:avoid; } body { background:#fff; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/logo.png" alt="">
+  <span class="title">MTA for Revit &middot; User guide</span>
+  <button id="theme" title="Light / dark">&#9788; / &#9790;</button>
+  <a class="dl" href="index.html">Download</a>
+</header>
+<div class="layout">
+  <nav id="nav"><input id="q" type="search" placeholder="Search the guide..." autocomplete="off"></nav>
+  <main>
+    <div class="intro" id="start">
+      <h2 style="margin-top:0">Start here</h2>
+      <p>MTA adds one <strong>MTA</strong> tab to Revit. Every tool opens in its own window, shows you a <strong>preview</strong> before anything changes, and makes <strong>one undo step</strong> (Ctrl+Z) when it writes to the model. Most tools also save an <strong>Excel report</strong>.</p>
+      <ol>
+        <li>Install MTA from the <a href="index.html">download page</a> and open a model (not the start screen).</li>
+        <li>Sign in with your email the first time. New emails get a free trial.</li>
+        <li>Click a ribbon button. Pictures in this guide are of the real windows (with sample numbers).</li>
+      </ol>
+      <div class="tip"><strong>Good to know.</strong> Every window has a <strong>Profile</strong> menu: save your choices as a profile and load them later. Nothing is remembered between runs unless you save it in a profile. Tools skip elements owned by another user in a workshared model and tell you why.</div>
+    </div>
+    <div id="content"></div>
+    <div id="empty">Nothing found. Try another word, for example "circuit", "hanger" or "export".</div>
+
+    <section class="group" id="help">
+      <h2>Help</h2>
+      <div class="tool" data-search="faq problem troubleshooting help locked read only owned workshared undo licence unsigned security always load missing tab">
+        <h3>Questions and problems</h3>
+        <details open><summary>I do not see the MTA tab</summary><p>Open a model first (Revit 2027 shows add-in tabs only when a project is open). If Revit asks about an unsigned add-in, choose <strong>Always Load</strong> for MTA. Then close and reopen Revit if the tab is still missing.</p></details>
+        <details><summary>A tool says some elements were skipped</summary><p>They are owned by another user, were changed in the central file, or are read-only. The window lists each one with the reason. Ask the owner to relinquish them, or Reload Latest, then run again.</p></details>
+        <details><summary>How do I undo?</summary><p>Every tool is one undo step. Press Ctrl+Z once to undo the whole run.</p></details>
+        <details><summary>Where are my reports?</summary><p>Reports are .xlsx files in the folder set in <strong>Settings &gt; Files and folders</strong>. Most windows also have an <strong>Open folder</strong> button.</p></details>
+        <details><summary>Does MTA open my linked models?</summary><p>No. Linked files are read through Revit's own link, never opened or changed.</p></details>
+        <details><summary>How do I update MTA?</summary><p>Run the newest setup from the download page. Settings, profiles and sign-in are kept. <strong>MTA &gt; About</strong> tells you when a new version is ready.</p></details>
+        <details><summary>How do I remove MTA?</summary><p>Windows Settings &gt; Apps &gt; MTA for Revit &gt; Uninstall.</p></details>
+        <p>Still stuck? Write to <a href="mailto:moh.tarek.work@gmail.com">moh.tarek.work@gmail.com</a> with your Revit version and a picture of the message.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>MTA for Revit &middot; <a href="index.html">Download</a> &middot; <a href="mailto:moh.tarek.work@gmail.com">moh.tarek.work@gmail.com</a></footer>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+// Each tool: [id, name, ribbon place, what it does, steps[], tips[], pictures[[file, caption]]]
+const G = [
+{ g:"Circuits", tools:[
+ ["arrange","Arrange Circuits","MTA tab &gt; Electrical &gt; Circuits",
+  "Sorts the circuits of one or more panels by your own rules, balances the phases, adds spares and fits the panel size.",
+  ["Select the panels.","Choose how to sort (for example by load, by room or by a parameter) and the spare percentage.","Check the preview of the new order and the phase balance.","Press Apply."],
+  ["Locked slots never move. New spares and spaces are locked so they stay where you put them.","The phase imbalance is the largest difference from the average, as a percentage (10% or less is good)."],[]],
+ ["design","Circuit Design","MTA tab &gt; Electrical &gt; Circuits",
+  "Sizes cables and breakers from the circuit loads and the installation conditions.",
+  ["Select the panels.","Review the loads and conditions.","Run to see the suggested cable and breaker for every circuit."],[],[]],
+ ["contents","Circuit Contents","MTA tab &gt; Electrical &gt; Circuits",
+  "Writes a list of what is on each circuit onto the circuit itself, for example \"3 x Single socket, 2 x Duplex socket\" or \"LED strip: 12 m\".",
+  ["Choose what to group by and what to count or add up.","Choose the circuit parameter that receives the text.","Check the preview, then apply."],[],
+  [["circuit-contents.png","Circuit Contents window"]]],
+ ["rooms","Circuit Rooms","MTA tab &gt; Electrical &gt; Circuits",
+  "Reads the room name and number that Room Fill wrote on the fixtures and writes them onto each circuit.",
+  ["Run Room Fill first so fixtures carry their rooms.","Choose what happens when one circuit has fixtures in several rooms: all rooms, the room with most fixtures, the first fixture's room, or nothing.","Check the preview and apply."],[],
+  [["circuit-rooms.png","Circuit Rooms window"]]],
+ ["transfer","Transfer Circuits","MTA tab &gt; Electrical &gt; Circuits",
+  "Moves circuits between two panels. Both panels are shown side by side with load per phase, imbalance and free slots before and after.",
+  ["Pick the two panels.","Drag circuits across (or select and move).","Look at the balance and free slots after the move.","Apply. Circuits that cannot move (other voltage, panel full, locked, owned by another user) are shown and skipped."],[],[]]
+]},
+{ g:"Fixtures", tools:[
+ ["roomfill","Room Fill","MTA tab &gt; Electrical &gt; Fixtures",
+  "Writes the room name and number from the architectural link onto fixtures and devices.",
+  ["Choose the linked architectural model.","Select the plan views to use: each view's own level decides which rooms are used.","Choose the parameters to fill.","Check the preview, then apply."],[],
+  [["room-fill.png","Room Fill window"]]],
+ ["renumber","Renumber","MTA tab &gt; Electrical &gt; Fixtures",
+  "Numbers electrical and low-current elements in the order you click them.",
+  ["Build the number: prefix + number + suffix, with values such as Room Number.","Choose whether to restart per room or circuit.","Click the elements in the view. Picked elements are coloured while you work.","Finish to write the numbers."],[],
+  [["renumber.png","Renumber window"]]],
+ ["getelements","Get Elements","MTA tab &gt; Electrical &gt; Fixtures",
+  "Finds untagged, undimensioned, unpowered, unhosted and duplicated electrical elements in the active view.",
+  ["Select the checks to run.","Press Get to list the elements found.","Highlight them (red, the rest grey), isolate them or select them.","Use Clear highlight to bring your own colours back."],["Save an Excel report of what was found."],
+  [["get-elements.png","Get Elements window"]]]
+]},
+{ g:"Drafting", tools:[
+ ["fillet","Fillet","MTA tab &gt; Drafting &gt; Fillet",
+  "Round the corner where two detail lines meet, with an arc.",
+  ["<strong>One by one:</strong> click the first line on the side to keep, then the second. Keep going until Esc.","<strong>All in view:</strong> select the line styles in the window and press Run. Every corner where two lines meet end to end is rounded."],["The radius is set in Settings &gt; Drafting."],
+  [["fillet-all.png","Fillet all in view"],["settings-drafting.png","Settings > Drafting"]]],
+ ["cutwire","Cut Wire","MTA tab &gt; Drafting &gt; Cut Wire",
+  "Draws the cut wire symbol where one wire crosses another.",
+  ["<strong>Cut two lines:</strong> click the line that gets the cut, then the line it crosses.","<strong>Cut between two points:</strong> click a line, then two points on it. The symbol is drawn between the points.","<strong>Cut all wires in view:</strong> choose the line styles and which line gets the cut (horizontal, vertical or by style), then run."],["The cut wire symbol is chosen in Settings &gt; Drafting."],
+  [["cut-all.png","Cut all wires in view"]]]
+]},
+{ g:"Cable tray hangers", tools:[
+ ["place","Place Hangers","MTA tab &gt; Cable Tray &gt; Hangers",
+  "Places hangers under the cable trays you select.",
+  ["Select cable trays (or use all in the view).","Choose the hanger type, spacing, rods and what to fix to.","Choose what to avoid. Pictures with numbers show where each value applies.","Check the preview, then place. One undo step and an Excel report."],["Use an electrical view or a 3D view so the trays are easy to see."],
+  [["place-hangers.png","Place Hangers: top of the window"],["place-hangers-open.png","With the extra option groups opened"],["clash-page.png","Avoiding clashes"],["rod-sizes.png","Rod sizes"],["hanger-families.png","Hanger families and folder"]]],
+ ["update","Update Hangers","MTA tab &gt; Cable Tray &gt; Hangers",
+  "Puts existing hangers back onto their trays after the trays moved or changed, or rebuilds them from the rules. It has the same options as Place Hangers.",
+  ["Select the trays or choose the view.","Choose to move the existing hangers or rebuild them.","Check the preview and apply."],[],
+  [["update-hangers.png","Update Hangers window"]]],
+ ["delete","Delete Hangers","MTA tab &gt; Cable Tray &gt; Hangers",
+  "Deletes MTA hangers on the selected trays, in the active view or in the whole model. One undo step.",["Choose where to delete.","Confirm."],[],[]]
+]},
+{ g:"Data", tools:[
+ ["excel","Excel Link","MTA tab &gt; Data",
+  "Edit element parameters in a table, or send them to Excel, edit there and bring the changes back.",
+  ["Select the categories.","Select the parameters (columns).","Optionally filter the elements.","Edit in the window or export to Excel and import back. Every change (old and new value) is shown before it is written."],["Read-only and locked values are skipped and explained."],
+  [["xl-categories.png","Step 1: categories"],["xl-params.png","Step 2: parameters"],["xl-filter.png","Step 3: filter"],["xl-data.png","Step 4: data"]]],
+ ["smart","Smart Filter","MTA tab &gt; Data",
+  "Finds elements by category and parameter rules (equals, contains, greater than, is empty ...) with AND / OR and sets.",
+  ["Choose where to look: whole model, active view or selection.","Select the categories and build the rules.","Press Find, then select, isolate or hide the result, or box it in a 3D view."],["Save an Excel report of the result."],
+  [["smart-categories.png","Smart Filter categories"]]],
+ ["family","Family Manager","MTA tab &gt; Data",
+  "Renames families and types with find / replace, prefix, suffix or Excel, and exports loadable families as .rfa files.",
+  ["<strong>Rename:</strong> choose the families or types, set the rule, check the new names against Revit's naming rules, apply.","<strong>Export:</strong> choose families and a folder. Each category gets a folder, with no backup files."],[],
+  [["family-rename.png","Rename"],["family-export.png","Export"]]],
+ ["workset","Workset Manager","MTA tab &gt; Data",
+  "Makes, renames and deletes worksets, puts elements on the right workset, checks the rules, colours a view by workset and shows who owns what.",
+  ["Worksets: create or rename, and keep a company list.","Assign: put elements, links, CAD and datums on worksets.","Rules: check every element is on the right workset and fix in one click.","Views: show or hide worksets in many views.","Owners: see who has borrowed what."],["MTA turns worksharing on if the model is not workshared yet."],
+  [["worksets.png","Worksets"],["workset-assign.png","Assign"],["workset-rules.png","Rules"],["workset-views.png","Views"],["workset-owners.png","Owners"]]]
+]},
+{ g:"Views and sheets", tools:[
+ ["align","Align Views","MTA tab &gt; Views",
+  "Lines up views on many sheets with one reference: same spot on the sheet or the same model position, plus crop region, scope box and title position.",
+  ["Choose the reference view.","Select the views to line up and what to copy.","Check the preview and apply. Views that cannot follow are listed with the reason."],[],
+  [["align-views.png","Align Views window"]]],
+ ["viewmgr","View Manager","MTA tab &gt; Views",
+  "Rename, duplicate, delete and apply templates to views; manage view templates; copy chosen template settings; set view ranges of many plans.",
+  ["Pick the page: Views, Templates, Template transfer or View range.","Select items, set the change, check the preview and apply."],[],
+  [["view-manager.png","Views"],["view-templates.png","View templates"],["template-transfer.png","Copy template settings"],["view-range.png","View range"]]],
+ ["export","Export Sheets","MTA tab &gt; Views",
+  "Batch export sheets and views to PDF, DWG, DWF and images.",
+  ["Select sheets and views (by revision, set or parameter).","Choose formats.","Build the file names from parameters.","Run, or schedule it while Revit is open. Failed files can be retried and an Excel report is saved."],["PDF uses Revit's own exporter, so there is no printer to install."],
+  [["export-sheets.png","Sheets"],["export-formats.png","Formats"],["export-names.png","File names"],["export-schedule.png","Schedule"],["export-run.png","Run"]]]
+]},
+{ g:"Model", tools:[
+ ["health","Model Health","MTA tab &gt; MTA &gt; Model",
+  "A read-only report card: size, warnings, groups, CAD and links, views, rooms and electrical clean-up, with OK / Check / Fix words and a grade.",
+  ["Press Run (it runs only when you ask).","Read the grade and the lines to fix.","Change limits on the Limits page if you need to.","Save the Excel report. Before and Now columns show progress."],["Linked files are never opened."],
+  [["model-health.png","Report card"],["model-health-limits.png","Limits"]]],
+ ["warnings","Model Warnings","MTA tab &gt; MTA &gt; Model",
+  "Fixes a Mark that is used twice, groups Revit warnings, checks electrical problems and finds identical copies.",
+  ["Choose the page: Marks, Revit warnings, Electrical checks or Duplicates.","Check the preview.","Apply. One undo step."],[],
+  [["warn-marks.png","Marks"],["warn-revit.png","Revit warnings"],["warn-duplicates.png","Duplicates"]]],
+ ["cleaner","Model Cleaner","MTA tab &gt; MTA &gt; Model",
+  "Finds and removes what makes the model heavier: unused styles and types, views, CAD and links, groups, rooms and more.",
+  ["Pick what to look for.","Select the rows to remove and check the preview.","Apply (a backup is made first)."],["<strong>Wipe for handover</strong> makes a separate copy and never changes your model."],
+  [["clean-unused.png","Unused items"],["clean-wipe.png","Wipe for handover"]]]
+]},
+{ g:"MTA: Settings, License, About", tools:[
+ ["settings","Settings","MTA tab &gt; MTA",
+  "Folders, colours, defaults for new runs, and clean-up of MTA parameters, saved choices and highlights.",
+  ["Pick a section on the left.","Change what you need. It is saved when you close the window."],["Settings &gt; Ribbon lets you hide buttons you never use."],
+  [["settings-defaults.png","Defaults"],["settings-drafting.png","Drafting"],["settings-files.png","Files and folders"],["settings-appearance.png","Appearance"]]],
+ ["license","License","MTA tab &gt; MTA","Shows who is signed in, when the licence ends and the days left. You can check now or sign out.",["Open License.","Press Check now to refresh or Sign out to change email."],[],[]],
+ ["about","About","MTA tab &gt; MTA","Shows your version, tells you when an update is ready, and how to get in touch.",["Open About.","If a new version is available, the download link is shown."],[],[]]
+]}
+];
+
+const $ = s => document.querySelector(s);
+const nav = $("#nav"), content = $("#content");
+let navHtml = "", html = "";
+for (const grp of G) {
+  const gid = "g-" + grp.g.toLowerCase().replace(/[^a-z]+/g, "-");
+  navHtml += `<h4>${grp.g}</h4>`;
+  html += `<section class="group" id="${gid}"><h2>${grp.g}</h2>`;
+  for (const [id, name, where, what, steps, tips, pics] of grp.tools) {
+    navHtml += `<a href="#t-${id}" data-id="t-${id}">${name}</a>`;
+    const search = (name + " " + what + " " + steps.join(" ") + " " + tips.join(" ")).replace(/<[^>]+>/g, " ").toLowerCase();
+    html += `<article class="tool" id="t-${id}" data-search="${search.replace(/"/g, "")}"><h3>${name}</h3><div class="where">${where}</div><p>${what}</p>`;
+    html += `<h5>How to use it</h5><ol>${steps.map(s => "<li>" + s + "</li>").join("")}</ol>`;
+    if (tips.length) html += tips.map(t => `<div class="tip">${t}</div>`).join("");
+    html += pics.map(([f, c]) => `<figure><img src="assets/guide/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("");
+    html += `</article>`;
+  }
+  html += `</section>`;
+}
+nav.insertAdjacentHTML("beforeend", `<h4>Begin</h4><a href="#start">Start here</a>` + navHtml + `<h4>Help</h4><a href="#help">Questions and problems</a>`);
+content.innerHTML = html;
+
+// search
+$("#q").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase(); let shown = 0;
+  document.querySelectorAll(".tool").forEach(t => { const ok = !q || (t.dataset.search || "").includes(q); t.classList.toggle("hidden", !ok); if (ok) shown++; });
+  document.querySelectorAll("section.group").forEach(s => s.classList.toggle("hidden", !s.querySelector(".tool:not(.hidden)")));
+  nav.querySelectorAll("a[data-id]").forEach(a => { const t = document.getElementById(a.dataset.id); a.classList.toggle("hidden", t.classList.contains("hidden")); });
+  $("#empty").style.display = shown ? "none" : "block";
+});
+// highlight current section
+const links = [...nav.querySelectorAll("a[data-id]")];
+document.querySelectorAll(".tool").forEach(t => new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.dataset.id === t.id)); }), { rootMargin: "-15% 0px -75% 0px" }).observe(t));
+// picture zoom
+document.addEventListener("click", e => { const lb = $("#lightbox"); if (e.target.matches("figure img")) { lb.querySelector("img").src = e.target.src; lb.style.display = "flex"; } else lb.style.display = "none"; });
+// theme
+const root = document.documentElement;
+const saved = (() => { try { return localStorage.getItem("mta-theme"); } catch { return null; } })();
+root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("#theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("mta-theme", root.dataset.theme); } catch {} };
+</script>
+</body>
+</html>
