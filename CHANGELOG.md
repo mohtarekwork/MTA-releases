@@ -4,6 +4,13 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.2.1 (16 December 2026)
+
+- **Faster on big models**: finding existing hangers (Update and Delete hangers), Cut wire all, Excel Link export and the shared-parameter list do less work, and long result tables in Get Elements, Model Cleaner, Model Warnings and Excel Link now fill in one go.
+- **Tidier inside**: unused code and leftovers from older versions were removed. Nothing changes in how the tools look or work.
+- Place hangers no longer regenerates the model for every hanger just to write its log line.
+
+
 ## 1.2.0 (15 December 2026)
 
 - **New: Circuit Rooms** (Circuits menu): writes the room name and number of each circuit's fixtures onto the circuit. You choose what happens when a circuit's fixtures are in different rooms. Preview, one undo step and an Excel report.
