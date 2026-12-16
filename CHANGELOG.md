@@ -4,6 +4,16 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.2.2 (16 December 2026)
+
+- **New Smart Filter**: the window opens at once and no longer reads the model first. Model categories and annotation categories (text notes, tags, dimensions and more) are in two separate lists, and elements are read only after you press Next.
+- **Annotation rules**: filter by Text value, View and Sheet, for example text notes that contain ******.
+- **Go to**: open the view of an annotation, zoom to it and step through the results with a small Previous / Next bar. Select, Isolate, Hide and 3D view work on model elements.
+- **Cleaner hanger families**: the new hanger families no longer carry any MTA text.
+- **Timing log**: tool run times are written to a small log file to help find slow tools.
+- User guide updated with the new Smart Filter pictures.
+
+
 ## 1.2.1 (16 December 2026)
 
 - **Faster on big models**: finding existing hangers (Update and Delete hangers), Cut wire all, Excel Link export and the shared-parameter list do less work, and long result tables in Get Elements, Model Cleaner, Model Warnings and Excel Link now fill in one go.
