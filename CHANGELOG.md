@@ -4,6 +4,16 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.3.0 (18 December 2026)
+
+- **New: Cable Tray Sections** (Cable Tray panel). Save the blank MTA Cable Tray Sizing workbook, fill your tray sections and cables in Excel (up to 32 sections at one time), then MTA draws each tray section at 1:5 in drafting views: real multi-core and single-core cables, numbered, with every gap, diameter, tray width and height dimensioned, and each section kept as one group.
+- Cable tables drawn in drafting views with the workbook's columns (number of cables, diameters, weights, number of earth cables), the tray width needed with spare, the selected tray, loads and the cable height check, plus an optional summary table of all sections.
+- Four clear steps: Data from Excel, Drawings and sheet, View names, Check and create. Put each drawing with its table beside it or in separate views, one section per view or as many as fit your title block (its size is read from the model), and see a picture of how each view will be filled before you press Create. Views made before can be updated in place.
+- **Smart Filter**: choose model elements or annotations in views, one at a time. Fixes for read-only models and views that cannot list elements.
+- **Excel Link**: numbers are always shown and written in metric units (lengths in millimetres). Value rules were removed. An unfinished filter now gives a clear message instead of an error, older files exported in other units are not read in the wrong unit, and the buttons at the bottom no longer get cut off.
+- Many small fixes for workshared models, read-only models and files that cannot be read.
+
+
 ## 1.2.2 (16 December 2026)
 
 - **New Smart Filter**: the window opens at once and no longer reads the model first. Model categories and annotation categories (text notes, tags, dimensions and more) are in two separate lists, and elements are read only after you press Next.
