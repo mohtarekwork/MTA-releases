@@ -4,6 +4,25 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.3.1 (24 December 2026)
+
+- **Update without closing Revit**: press Update now in About, and MTA downloads, checks and installs the new version while Revit stays open. It starts the next time you open Revit. If you have 1.3.0 or older, please run the setup once; it no longer needs Revit closed.
+- **New: Dimension Elements** (Drafting): dimension chains for sockets, switches, lights and other elements in floor and ceiling plans, from walls and structure in this model or in linked models.
+- **New: Align Tags** (Drafting): tags and text notes in a column, a row, on both sides, or with one edge lined up, with tidy leaders. A quick button does it without a window.
+- **New: Change Scale** (Drafting): change the scale of views and keep the tags, texts and dimensions in place, or repair views whose scale was changed before.
+- **New: Total Length** (Data): add up detail lines, model lines, cable trays and conduits, with a table on the drawing that can be refreshed.
+- **New: 3D Box** (Views): drag a rectangle in a plan, section or elevation, or select elements, and your own 3D view opens, cut to that part.
+- **New: Host to Walls, Host to Floors, Host to Ceilings** (Fixtures): give electrical elements the right host, also in linked models. The elements keep their ID, circuit and tags. These tools are brand new: please try them first on a copy of your model, with a few elements.
+- **Export Sheets from files**: export sheets of models that are not open, even with no model open in Revit.
+- **Align Views** has a new page, Grid ends: every grid end gets the same distance from the crop border.
+- **Cable Tray Sections**: up to 50 sections, realistic trays and cable ladders, supports, and round or sector-shaped conductors.
+- **Circuit Design**: parallel cables, the earth cable, the demand load of panels and the short circuit along the cables.
+- **Excel Link** stays open beside Revit, writes everything that is free when a colleague owns some elements, and can add ; after each element ID.
+- **Easier windows**: clear steps, one layout for all windows, a category list with groups and search, readable text boxes in the dark theme, F1 help, and pictures in the tooltips. Highlight several rows and click one check box to change them all.
+- **Profiles**: windows keep nothing between runs unless you save a profile. The Excel report is a check box that is not selected at first.
+- Many fixes: decimal numbers typed with a comma, fixtures whose wall was deleted in a link, devices with two power connections, damaged Excel reports, and clearer messages when Revit undoes a change.
+
+
 ## 1.3.0 (18 December 2026)
 
 - **New: Cable Tray Sections** (Cable Tray panel). Save the blank MTA Cable Tray Sizing workbook, fill your tray sections and cables in Excel (up to 32 sections at one time), then MTA draws each tray section at 1:5 in drafting views: real multi-core and single-core cables, numbered, with every gap, diameter, tray width and height dimensioned, and each section kept as one group.
