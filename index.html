@@ -100,5 +100,22 @@
     })
     .catch(() => { document.getElementById("notes").innerHTML = "<li>Improvements and fixes. Download the setup file above.</li>"; });
 </script>
+<!-- no copy: start (tools/guide/no-copy.html) -->
+<style>
+  body { -webkit-user-select:none; user-select:none; }
+  input, a[href^="mailto:"] { -webkit-user-select:text; user-select:text; }
+  img { -webkit-user-drag:none; -webkit-touch-callout:none; }
+</style>
+<script>
+(() => {
+  // The words and pictures of the page cannot be copied. The search box, the links and the e-mail address work as always.
+  const at = e => e.target instanceof Element ? e.target : e.target.parentElement;
+  const free = e => at(e)?.closest('input, a[href^="mailto:"]');
+  for (const what of ["copy", "cut"]) document.addEventListener(what, e => { if (!free(e)) e.preventDefault(); });
+  document.addEventListener("dragstart", e => { if (!free(e)) e.preventDefault(); });
+  document.addEventListener("contextmenu", e => { if (!at(e)?.closest("input, a[href]") || at(e).closest("img")) e.preventDefault(); });
+})();
+</script>
+<!-- no copy: end -->
 </body>
 </html>
