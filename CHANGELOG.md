@@ -4,6 +4,25 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.4.0 (29 December 2026)
+
+- **New: Builder's Work** (Cable Tray): openings for cable trays in walls, floors, roofs and ceilings, also those of linked models. MTA looks in the open view, in views you select, in the whole model or at selected trays, and makes openings in walls only, floors only, or all together. Trays that lie close together get one opening. Update Openings tells what changed and puts it right, Delete Openings takes them away. Every opening knows its number, size, height, grids, fire rating and trays: as tags, dimensions, a Revit schedule, an Excel report and an elevation of each wall.
+- **New: Panel Schedule Manager** (Electrical, Circuits): every board with its panel schedule, template, sheet and place in one table. Make the schedules that are missing, update the ones whose template was changed, put them on new or existing sheets, as many as fit, and take templates from another model.
+- **New: Sets Manager** (Views): the print sets of Revit in one window. Make, copy, rename and delete sets, put their sheets in your own order, make one set for each discipline or revision at once, or the same sets as in another model.
+- **New: Single Line Diagram** (Electrical): draw a board, several boards or the whole project on a drafting view, from the circuits of your model or without any Revit data. Drag parts onto the diagram, connect them to Revit, and update the view later. A live view shows what has power when a breaker opens or a supply fails. Short circuit, protection, motor start and harmonics are calculated from the numbers you give. These calculations are new: the responsible engineer must check and approve the results before they are used for real work.
+- **New: Clash Manager** (Coordination): find clashes inside Revit with ready-made electrical tests or your own, open each one in a 3D box, and keep status and comments in a clash file.
+- **New: Navisworks Report** (Coordination): read a clash report of Navisworks and see every clash in Revit.
+- **New: Excel Tables** (Data): schedules, drafting views and legends from Excel, with the look of the sheet. They follow the Excel file when you save it.
+- **New: Sheet Manager** (Views): every sheet with its views and revisions in one table, in the window or in Excel.
+- **New: Drawing Clashes** (Drafting): find tags, texts and dimension numbers that lie on each other, and move them to a free place.
+- **View Manager** is made anew: names, scales, templates, view sets and any parameter in one table, plans for all levels, template transfer and view ranges.
+- **3D Box around linked elements** (Views): click an element in a linked model, and the 3D view opens at once, cut around that element.
+- **Dimension Elements**: easier choices, one dimension for each family, no overlaps, and a note that names the missing link.
+- **Windows that stay open** beside Revit have their own button in the taskbar.
+- **Dark theme**: all words are easy to read now.
+- Many fixes, among them: windows that stopped in Revit 2024, dates and numbers in every country, and damaged files.
+
+
 ## 1.3.1 (24 December 2026)
 
 - **Update without closing Revit**: press Update now in About, and MTA downloads, checks and installs the new version while Revit stays open. It starts the next time you open Revit. If you have 1.3.0 or older, please run the setup once; it no longer needs Revit closed.
