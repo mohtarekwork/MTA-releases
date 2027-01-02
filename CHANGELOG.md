@@ -4,6 +4,30 @@ Every MTA version, newest first. Each one has its setup file under [Releases](ht
 
 <!-- new versions go below this line -->
 
+## 1.5.0 (2 January 2027)
+
+- **Please update if you have version 1.4.0.** There, Model Cleaner > Wipe for handover could wipe the model that was open, so please do not use it in 1.4.0. From this version on it always works on a copy and never on the open model.
+- **New: Why Hidden?** (MTA tab, Views). Select an element in your model or in a linked model, choose a view, and read every reason why it is not visible there, how sure each one is, and how to solve it. "Prove it with Revit" tries it out without changing the model.
+- The word **More** is back at the top of the pages: it opens a longer explanation.
+- **Circuit Design**: the voltage drop is worked out for the power factor of each circuit; before, the power factor printed in the maker's table was used for every load. Two-pole circuits between two phases use the line voltage.
+- **Circuit Design** shows the power factor of each circuit and says how much higher the voltage drop can be when Revit only gives 1.00. The fault current at a panel that is fed by two phases is worked out between these two phases; before, it was too low.
+- **Circuit Design** gives no result where something is not known: no voltage drop without a length, and no size when the maker's table ends before your temperature, soil, depth or grouping. The reason stands beside it.
+- **Single Line Diagram** reads the cables that Circuit Design wrote, also several cables in parallel, and "1,250 A" is 1250 A. The limits of harmonics for even orders were corrected to IEEE 519-2022; the values come from notes of two manufacturers about this standard, so please compare them with the standard itself. Every supply in the Live view has its own line pattern, and "Wide drawing" gives the drawing the whole width.
+- **Wipe for handover** also makes copies of workshared models, and it no longer stops with "a serious error" when everything is selected.
+- **Model Cleaner** offers only text styles, dimension styles, types and materials that Revit itself says nothing uses, and it keeps line styles that Revit's settings or the cells of a schedule use. Unused line styles are no longer selected at first, because Revit does not tell add-ins about every use.
+- **Room Fill** takes the room of the phase of the view, and finds rooms in models whose levels are measured from the survey point.
+- **Hangers**: Update follows a tray that was moved inside a stack and changes the number of tiers, re-spacing keeps the other kinds of hanger, and demolished floors and walls are not used.
+- **Cable Tray Sections**: Update keeps what you added to the view.
+- **Excel Tables** goes on updating when you cancel closing the model.
+- **Sheet, View and Panel Schedule Manager**: "Show it" goes to the cells that need a look, one by one. Changed and wrong cells are marked with a bar and a frame, not only with a colour. "Excel out" and "Excel in" are now called "Export to Excel" and "Import from Excel".
+- **Clash Manager** shows the two elements in red and blue.
+- **Faster**: placing and updating hangers, Excel Link, Smart Filter, Circuit Contents, Dimension Elements, Host to Walls, Floors and Ceilings, Clash Manager with several tests, Model Cleaner and Workset Manager.
+- **Easier to read**: darker teal buttons, clearer outlines of boxes, one kind of number circle in all pictures, and clearer icons for hangers, openings, Excel Tables and Settings.
+- **Cancel in a workshared model** now takes back everything in View Manager, Sheet Manager, Panel Schedule Manager, Family Manager, Excel Link, Excel Tables and Place Hangers. Before, new names and deleted views could stay in the model. MTA borrows these views first; they stay borrowed until you synchronize or relinquish. When the central model is busy at that moment, a change can still stay, so please look at the names after Cancel.
+- When Revit takes a change back, MTA says so in every tool.
+- In the small windows that stay open, F1 opens the guide and the Delete key no longer reaches the model.
+
+
 ## 1.4.0 (29 December 2026)
 
 - **New: Builder's Work** (Cable Tray): openings for cable trays in walls, floors, roofs and ceilings, also those of linked models. MTA looks in the open view, in views you select, in the whole model or at selected trays, and makes openings in walls only, floors only, or all together. Trays that lie close together get one opening. Update Openings tells what changed and puts it right, Delete Openings takes them away. Every opening knows its number, size, height, grids, fire rating and trays: as tags, dimensions, a Revit schedule, an Excel report and an elevation of each wall.
